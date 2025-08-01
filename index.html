@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumple, Camii 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    .pantalla {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1s ease;
+      z-index: 3;
+    }
+
+    .oculta {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Fondo con estrellas y fuegos artificiales */
+    .pantalla-1 {
+      background: linear-gradient(to bottom, #0a0a2a, #1a1a4a, #2a0a3a);
+      color: #fff;
+    }
+
+    /* Fondo para pantalla 2 */
+    .pantalla-2 {
+      background: linear-gradient(to bottom, #1a0033, #33001a, #000033);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Fondo para pantalla 3 */
+    .pantalla-3 {
+      background: linear-gradient(135deg, #ff0066, #cc0066, #990033);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 90%;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 30px rgba(255, 0, 102, 0.5);
+    }
+
+    h1, h2, h3, p {
+      margin: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ffd700;
+      animation: pulse 2s infinite;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ffb6c1;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      color: #ff69b4;
+    }
+
+    p {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff4081, #e91e63);
+      color: white;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+      background: linear-gradient(45deg, #e91e63, #ff4081);
+    }
+    
+    button:active {
+      transform: translateY(1px);
+    }
+    
+    button::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255,255,255,0.1);
+      transform: rotate(30deg);
+      z-index: -1;
+      transition: all 0.5s;
+    }
+    
+    button:hover::after {
+      transform: rotate(30deg) translate(10%, 10%);
+    }
+
+    img {
+      max-width: 80%;
+      max-height: 50vh;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 0, 102, 0.7);
+      margin-top: 20px;
+      border: 3px solid #fff;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Animaciones para la pantalla 1 */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      background-color: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      animation: explode 1.5s forwards;
+      z-index: 2;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+        width: 300px;
+        height: 300px;
+      }
+    }
+
+    /* Corazones para pantalla 3 */
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.7;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-30px) translateX(20px) rotate(20deg);
+      }
+      50% {
+        transform: translateY(-60px) translateX(-20px) rotate(-20deg);
+      }
+      75% {
+        transform: translateY(-30px) translateX(10px) rotate(10deg);
+      }
+    }
+
+    /* Notas musicales */
+    .music-note {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: floatNote 4s infinite linear;
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes floatNote {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) translateX(30px);
+        opacity: 0;
+      }
+    }
+    
+    /* Animación para título principal */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+      }
+      50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+      }
+      100% {
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+      }
+    }
+    
+    /* Botón para cambiar música */
+    .music-control {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      font-size: 1.5rem;
+    }
+    
+    .music-control:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    /* Instrucciones para las canciones */
+    .music-instructions {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <!-- Botón de control de música -->
+  <button class="music-control" id="musicToggle">🔊</button>
+  
+  <!-- Animación de estrellas (pantalla 1) -->
+  <div class="stars" id="starsContainer"></div>
+
+  <!-- Pantalla 1 -->
+  <div class="pantalla pantalla-1" id="pantalla1">
+    <div class="contenido">
+      <h1>🎉 ¡Feliz Cumpleaños, Love! 🎉</h1>
+      <h3>Hoy celebramos a la persona más dulce, divertida y especial para mi 💖</h3>
+      <button onclick="mostrarPantalla('pantalla2')">Abrir regalo 🎁</button>
+    </div>
+  </div>
+
+  <!-- Pantalla 2 -->
+  <div class="pantalla pantalla-2 oculta" id="pantalla2">
+    <audio id="musica1" loop></audio>
+    <div class="contenido">
+      <h2>💌 For You, My Stunner</h2>
+      <p>
+        En tu día quiero decirte,<br>
+        Que no hay nadie como tú,<br>
+        Eres mi angel hermosa,<br>
+        ¡Mi osita llena de luz! 🐧🐻<br><br>
+
+        Entre gomitas y sonrisas,<br>
+        Te llevaste mi corazón,<br>
+        Y hoy te canto con cariño,<br>
+        ¡Feliz cumple, bombón! 🎂💘<br><br>
+
+        Si esto fuera un cuento dulce,<br>
+        Tú serías el final feliz,<br>
+        ¡La reina de mi historia loca,<br>
+        y mi eterna razón para sonreír! 💫
+      </p>
+      <button onclick="mostrarPantalla('pantalla3')">Ver nuestra foto 📷</button>
+    </div>
+  </div>
+
+  <!-- Pantalla 3 con TU imagen -->
+  <div class="pantalla pantalla-3 oculta" id="pantalla3">
+    <audio id="musica2" loop></audio>
+    <div class="contenido">
+      <h2>🩷 Mi parte favorita de esta historia</h2>
+      <!-- He insertado tu imagen aquí -->
+      <img src="https://i.imgur.com/12xkjCt.jpeg" alt="Nuestra foto juntos">
+      <p>Gracias por ser tú, por ser mi risa y mi ternura. Feliz cumpleaños, amorcito 💞</p>
+    </div>
+  </div>
+
+  <!-- Instrucciones para las canciones -->
+  <div class="music-instructions" id="musicInstructions">
+    Para usar tus propias canciones, reemplaza las URLs en el código con tus archivos de música
+  </div>
+
+  <script>
+    // Crear estrellas para pantalla 1
+    function createStars() {
+      const starsContainer = document.getElementById('starsContainer');
+      const starsCount = 200;
+      
+      for (let i = 0; i < starsCount; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        
+        // Posición aleatoria
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        
+        // Tamaño aleatorio
+        const size = Math.random() * 3;
+        
+        // Duración de animación aleatoria
+        const duration = Math.random() * 5 + 3;
+        
+        star.style.left = `${x}%`;
+        star.style.top = `${y}%`;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.setProperty('--duration', `${duration}s`);
+        
+        starsContainer.appendChild(star);
+      }
+    }
+
+    // Crear fuegos artificiales para pantalla 1
+    function createFireworks() {
+      const container = document.getElementById('pantalla1');
+      
+      setInterval(() => {
+        if (!document.getElementById('pantalla1').classList.contains('oculta')) {
+          const firework = document.createElement('div');
+          firework.classList.add('firework');
+          
+          // Posición aleatoria
+          const x = Math.random() * 100;
+          
+          // Color aleatorio
+          const colors = ['#ff4081', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4'];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          
+          firework.style.left = `${x}%`;
+          firework.style.bottom = '0';
+          firework.style.backgroundColor = color;
+          
+          container.appendChild(firework);
+          
+          // Eliminar después de la animación
+          setTimeout(() => {
+            firework.remove();
+          }, 1500);
+        }
+      }, 800);
+    }
+
+    // Crear corazones para pantalla 3
+    function createHearts() {
+      const container = document.getElementById('pantalla3');
+      
+      setInterval(() => {
+        if (!document.getElementById('pantalla3').classList.contains('oculta')) {
+          const heart = document.createElement('div');
+          heart.classList.add('heart');
+          heart.innerHTML = '❤️';
+          
+          // Posición aleatoria
+          const x = Math.random() * 100;
+          
+          // Tamaño aleatorio
+          const size = Math.random() * 2 + 1;
+          
+          // Color aleatorio
+          const colors = ['#ff4081', '#ff1493', '#ff69b4', '#ffb6c1', '#ff0000'];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          
+          heart.style.left = `${x}%`;
+          heart.style.bottom = '0';
+          heart.style.fontSize = `${size}rem`;
+          heart.style.color = color;
+          heart.style.animationDelay = `${Math.random() * 5}s`;
+          
+          container.appendChild(heart);
+          
+          // Eliminar después de la animación
+          setTimeout(() => {
+            heart.remove();
+          }, 6000);
+        }
+      }, 300);
+    }
+
+    // Crear notas musicales para pantalla 2
+    function createMusicNotes() {
+      const container = document.getElementById('pantalla2');
+      const notes = ['♪', '♫', '♩', '♬'];
+      
+      setInterval(() => {
+        if (!document.getElementById('pantalla2').classList.contains('oculta')) {
+          const note = document.createElement('div');
+          note.classList.add('music-note');
+          note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+          
+          // Posición aleatoria
+          const x = Math.random() * 100;
+          
+          // Color aleatorio
+          const colors = ['#ffd700', '#ff69b4', '#00ffff', '#98fb98', '#ffa07a'];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          
+          note.style.left = `${x}%`;
+          note.style.bottom = '0';
+          note.style.color = color;
+          note.style.animationDelay = `${Math.random() * 2}s`;
+          
+          container.appendChild(note);
+          
+          // Eliminar después de la animación
+          setTimeout(() => {
+            note.remove();
+          }, 4000);
+        }
+      }, 500);
+    }
+
+    // Función para mostrar pantallas
+    function mostrarPantalla(id) {
+      const pantallas = document.querySelectorAll('.pantalla');
+      pantallas.forEach(p => p.classList.add('oculta'));
+      document.getElementById(id).classList.remove('oculta');
+
+      // Manejo de música
+      const music1 = document.getElementById('musica1');
+      const music2 = document.getElementById('musica2');
+      
+      if (id === 'pantalla2') {
+        // Música para pantalla 2
+        // REEMPLAZA LA URL POR TU CANCIÓN DESEADA
+        music1.src = "https://cdn.pixabay.com/download/audio/2021/10/31/audio_5f7b5a0d1f.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3";
+        music1.play();
+        music2.pause();
+      } else if (id === 'pantalla3') {
+        // Música para pantalla 3
+        // REEMPLAZA LA URL POR TU CANCIÓN DESEADA
+        music2.src = "hhttps://limewire.com/d/VoMvr";
+        music2.play();
+        music1.pause();
+      } else {
+        music1.pause();
+        music2.pause();
+      }
+    }
+    
+    // Control de música
+    let isMusicOn = true;
+    const musicToggle = document.getElementById('musicToggle');
+    const musicInstructions = document.getElementById('musicInstructions');
+    let bgMusic;
+    
+    function toggleMusic() {
+      isMusicOn = !isMusicOn;
+      musicToggle.textContent = isMusicOn ? "🔊" : "🔇";
+      
+      if (isMusicOn) {
+        if (bgMusic) bgMusic.play();
+        document.querySelectorAll('audio').forEach(audio => audio.play());
+      } else {
+        if (bgMusic) bgMusic.pause();
+        document.querySelectorAll('audio').forEach(audio => audio.pause());
+      }
+    }
+    
+    musicToggle.addEventListener('click', toggleMusic);
+
+    // Inicializar efectos cuando la página cargue
+    window.onload = function() {
+      createStars();
+      createFireworks();
+      createHearts();
+      createMusicNotes();
+      
+      // Iniciar música de fondo para pantalla 1
+      // REEMPLAZA LA URL POR TU CANCIÓN DESEADA
+      bgMusic = new Audio("https://cdn.pixabay.com/download/audio/2023/04/12/audio_baefb0e0b0.mp3?filename=happy-birthday-background-music-118589.mp3");
+      bgMusic.loop = true;
+      bgMusic.volume = 0.3;
+      bgMusic.play();
+      
+      // Detener música de fondo al cambiar de pantalla
+      document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+          bgMusic.pause();
+        });
+      });
+      
+      // Ocultar instrucciones después de 5 segundos
+      setTimeout(() => {
+        musicInstructions.style.opacity = '0';
+        setTimeout(() => {
+          musicInstructions.style.display = 'none';
+        }, 1000);
+      }, 5000);
+    };
+  </script>
+</body>
+</html>
